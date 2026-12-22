@@ -24,3 +24,4 @@ theorem concrete_theory_adapter_still_open :
 #print axioms MCore.BackwardAudit.concrete_theory_adapter_still_open
 
 end MCore.BackwardAudit
+-- ATK DIRECT TERMINAL RUN 2026-09-30: no semantic change.
