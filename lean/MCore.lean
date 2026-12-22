@@ -51,3 +51,10 @@ import MCore.YangMills.A1.HardenedPhysicalInterfaces
 import MCore.YangMills.A1.B60ConcretePhysicalAdapter
 
 import MCore.YangMills.A1.HardeningV2
+import MCore.YangMills.A1.B60TrivialityAudit
+import MCore.YangMills.A1.B60CanonicalPhysicalBinding
+import MCore.YangMills.A1.FinalExternal
+import MCore.YangMills.A1.ExactFinalProducer
+import MCore.YangMills.A1.B60FieldBundle
+
+import MCore.YangMillsTerminalLaw
