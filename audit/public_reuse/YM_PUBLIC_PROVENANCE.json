@@ -1,0 +1,35 @@
+{
+  "purpose": "SOURCE_REFERENCE_ONLY - NO_ENDPOINT_PROOF_CREDIT",
+  "frozen_immutable": true,
+  "ym_claims": 0,
+  "sources": [
+    {
+      "repo": "consensusframework/yang-mills-mass-gap",
+      "sha": "ead481456bc8637b2b7c22e867cc49f99f4ab375",
+      "license": "Apache-2.0",
+      "policy": "external_with_attribution - may be dependency",
+      "scope": "research / adapter candidate"
+    },
+    {
+      "repo": "lluiseriksson/THE-ERIKSSON-PROGRAMME",
+      "sha": "990d228e11707e7244c70843f48968721ab3e3f7",
+      "license": "AGPL-3.0",
+      "policy": "isolated_reference_only - DO NOT COPY INTO CORE - reimplement from ideas with provenance",
+      "scope": "research only - copyleft obligations risk"
+    },
+    {
+      "repo": "submission-fmcad-2026/submission-fmcad-2026",
+      "sha": "b637ab9a3d92c259b6561982ba57475f9908da9b",
+      "license": "NO LICENSE DETECTED",
+      "policy": "SOURCE_REFERENCE / AUDIT_CANDIDATE ONLY - DO NOT COPY CODE",
+      "scope": "audit"
+    },
+    {
+      "repo": "DavidFox998/yang-mills-gap",
+      "sha": "9872ddba9cf0072eb9cb6ce1ca0c20027aff29ad",
+      "license": "MIT",
+      "policy": "external_with_attribution - may be dependency",
+      "scope": "research / adapter candidate"
+    }
+  ]
+}
