@@ -51,6 +51,14 @@ import MCore.YangMills.A1.HardenedPhysicalInterfaces
 import MCore.YangMills.A1.B60ConcretePhysicalAdapter
 
 import MCore.YangMills.A1.HardeningV2
+import MCore.YangMills.A1.MaterialHardeningV3
+import MCore.YangMills.A1.PhysicalExcitationReconstructionV4
+import MCore.YangMills.A1.CanonicalSameModelBundleV5
+import MCore.YangMills.A1.DerivedAnalyticLawsV6
+import MCore.YangMills.A1.DecayCalculusV7
+import MCore.YangMills.A1.Canonical4DGeometryV8
+import MCore.YangMills.A1.ConcreteSpectralK30V9
+import MCore.YangMills.A1.SpectralMeasureHilbertBindingV10
 import MCore.YangMills.A1.B60TrivialityAudit
 import MCore.YangMills.A1.B60CanonicalPhysicalBinding
 import MCore.YangMills.A1.FinalExternal
