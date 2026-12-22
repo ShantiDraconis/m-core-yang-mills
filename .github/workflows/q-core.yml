@@ -1,0 +1,101 @@
+name: q-core
+on:
+  push:
+    branches: [atk/ym-q-core]
+    paths:
+      - 'lean/MCore/**'
+      - 'lean/MCore/YangMills/QCore.lean'
+      - 'lean/MCore/YangMills/QDynamics.lean'
+      - 'lean/MCore/YangMills/QClaimTests.lean'
+      - 'lean/MCore/YangMills/QClaimEnvelope.lean'
+      - 'lean/MCore/YangMills/FinalStatement.lean'
+      - 'lean/MCore/YangMills/MinimalExternalRoute.lean'
+      - 'lean/MCore/YangMills/ReuseAggregation.lean'
+      - 'lean/MCore/YangMills/A1/**'
+      - 'lean/MCore/PhysicalGapScaling.lean'
+      - 'audit/YM_MULTISTATE_CLAIM_PROTOCOL.md'
+      - '.github/workflows/q-core.yml'
+      - 'audit/ATL_GRAPH.json'
+      - 'audit/ATL_COST_HISTORY.json'
+      - 'audit/ATL_FIREWALL_SPEC.json'
+      - 'schemas/egc-mined.schema.json'
+      - 'scripts/atl_v3.py'
+  pull_request:
+    paths:
+      - 'lean/MCore/YangMills/QCore.lean'
+      - 'lean/MCore/YangMills/QDynamics.lean'
+      - 'lean/MCore/YangMills/QInvariants.lean'
+      - 'lean/MCore/YangMills/QClaimTests.lean'
+      - '.github/workflows/q-core.yml'
+
+jobs:
+  q-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+      - name: Resolve pinned dependencies
+        run: lake update
+      - name: Fail-closed source hygiene
+        run: |
+          set -euo pipefail
+          f='lean/MCore/YangMills/QCore.lean lean/MCore/YangMills/QDynamics.lean lean/MCore/YangMills/QInvariants.lean'
+          if grep -n -E '(^|[^[:alnum:]_])(sorry|admit)([^[:alnum:]_]|$)' $f; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+          if grep -n -E '^[[:space:]]*(@\[[^]]*\][[:space:]]*)?(axiom|constant|constants)[[:space:]]' $f; then exit 1; else rc=$?; [ "$rc" -eq 1 ] || exit "$rc"; fi
+      - name: Compile Q core
+        run: lake env lean lean/MCore/YangMills/QCore.lean
+      - name: Compile Q dynamics
+        run: lake env lean lean/MCore/YangMills/QDynamics.lean
+      - name: Compile Q invariants
+        run: lake env lean lean/MCore/YangMills/QInvariants.lean
+      - name: Compile claim-readiness tests
+        run: |
+          lake env lean lean/MCore/YangMills/QClaimTests.lean
+          lake env lean lean/MCore/YangMills/QClaimEnvelope.lean
+          lake env lean lean/MCore/YangMills/FinalStatement.lean
+          lake env lean lean/MCore/YangMills/MinimalExternalRoute.lean
+          lake env lean lean/MCore/YangMills/ATKExternalFastPath.lean
+          lake env lean lean/MCore/YangMills/ReuseAggregation.lean
+          lake env lean lean/MCore/YangMills/A1/B6TerminalWitness.lean
+          lake env lean lean/MCore/YangMills/A1/B6MinimalScientificPayload.lean
+          lake env lean lean/MCore/YangMills/A1/B6RealOpenMath.lean
+          lake env lean lean/MCore/YangMills/A1/B6HardenedLimitCore.lean
+          python3 scripts/atl_v3.py > /tmp/atl-derived.json
+          python3 scripts/atl_firewall.py > /tmp/atl-firewall.json
+          python3 -m json.tool /tmp/atl-firewall.json >/dev/null
+          python3 -m json.tool /tmp/atl-derived.json >/dev/null
+          python3 -m json.tool audit/ATL_GRAPH.json >/dev/null
+          python3 -m json.tool audit/ATL_COST_HISTORY.json >/dev/null
+          python3 -m json.tool audit/ATL_FIREWALL_SPEC.json >/dev/null
+          python3 -m json.tool schemas/egc-mined.schema.json >/dev/null
+          lake env lean lean/MCore/YangMills/A1/B60ConcretePhysicalAdapter.lean
+          lake env lean lean/MCore/YangMills/A1/FrontierDecompositionV2.lean
+          lake env lean lean/MCore/PhysicalGapScaling.lean
+      - name: Q-core axiom audit
+        run: |
+          cat > QCoreAxiomAudit.lean <<'EOF'
+          import MCore.YangMills.FinalStatement
+          #print axioms MCore.YangMills.QCore.I00_fixed
+          #print axioms MCore.YangMills.QCore.contraction_fixed
+          #print axioms MCore.YangMills.QCore.proof_returns_to_I00
+          #print axioms MCore.YangMills.QCore.refutation_returns_to_I00
+          #print axioms MCore.YangMills.QCore.I00_ne_proof
+          #print axioms MCore.YangMills.QCore.I00_ne_refutation
+          #print axioms MCore.YangMills.QDynamics.criticalBalance_fixed
+          #print axioms MCore.YangMills.QDynamics.contraction_returns_proof
+          #print axioms MCore.YangMills.QDynamics.contraction_returns_refutation
+          #print axioms MCore.YangMills.QDynamics.criticalBalance_stops
+          #print axioms MCore.YangMills.QInvariants.balanced_iff_critical
+          #print axioms MCore.YangMills.QInvariants.critical_state_is_I00
+          #print axioms MCore.YangMills.QInvariants.critical_iff_zero_magnitude
+          #print axioms MCore.YangMills.QClaimTests.current_readiness_abstract
+          #print axioms MCore.YangMills.QClaimTests.balancedExample_stops_at_Q
+          #print axioms MCore.YangMills.QClaimTests.balancedExample_resolves_I00
+          #print axioms MCore.YangMills.QClaimEnvelope.structural_envelope_closed
+          #print axioms MCore.YangMills.FinalStatement.endpoint_envelope
+          #print axioms MCore.YangMills.FinalStatement.proof_refutation_exclusive
+          EOF
+          lake env lean QCoreAxiomAudit.lean 2>&1 | tee QCoreAxiomAudit.log
+          if grep -E 'sorryAx' QCoreAxiomAudit.log; then exit 1; fi
+      - name: Preserve repository kernel
+        run: lake build MCore
