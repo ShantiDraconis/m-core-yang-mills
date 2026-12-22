@@ -43,3 +43,6 @@ import MCore.Audit
 
 import MCore.YangMills.A1.RegulatedConstruction
 import MCore.YangMills.A1.UniformityFirewalls
+import MCore.YangMills.A1.UniformityTriviality
+import MCore.YangMills.A1.PhantomBridgeTriviality
+import MCore.YangMills.A1.FrontierDecompositionV2
