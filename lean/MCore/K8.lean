@@ -42,11 +42,11 @@ theorem k8_nontrivial_label : k8_target.nontrivial = .nontriviality := rfl
 /-- The certified K7 frontier remains open after decomposition. -/
 theorem k8_target_still_open :
     k6_dependency.target.status = .openBridge :=
-  k7_target_open
+  k6_target_open
 
 /-- Decomposing the target cannot manufacture a proof certificate. -/
 theorem k8_no_promotion :
     ¬ Nonempty (ProofCertificate k6_dependency.target) :=
-  k7_target_not_certified
+  k6_target_not_certified
 
 end MCore
